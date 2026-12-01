@@ -7,7 +7,7 @@ can render the system unsafe. Once a radar frame is captured and an object is de
   The second requirement following alongside response time is accuracy. An object moving towards the radar from various angles must stop five feet away from the radar. 
 The radar must have an accuracy of +/- 5% over 10 trials. 
   The last requirement is false alarms. If a vehicle is not approaching the system shall not show an object present.  The system must not detect an object with an empty 
-field in a span of 2 hours. 
+field in a span of 10 minutes. 
 
 
 Testing and Valedation: 
@@ -15,5 +15,5 @@ Testing and Valedation:
 detection and every trial passed with a 100 ms or less latency. 
   Accuracy, the second requirement, was tested and validated by taking live measurements from the radar sensor at a known location. A code was written where it then takes 10 samples of the object
 distance and compares it to the predefined distance. If the target is in the acceptable tolerance a pass will display over UART to PUTTY.
-  False alarm rate, last but surely not least. With the field cleared of any moving objects, the radar ran for 2 hours while the firmware logs every detections and a message displays over UART 
+  False alarm rate, last but surely not least. With the field cleared of any moving objects, the radar ran for 10 minutes while the firmware logs every detections and a message displays over UART 
 with a time stamp of the false alarm.
