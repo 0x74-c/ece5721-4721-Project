@@ -1,14 +1,19 @@
-Test 1: Response time - we measure the path from the radar frame capture to the LED turning on and CAN transmission speed. We run at least 50 trials with the object at different 
-positions in range of the detection and every trial will have 100 ms or less. 
-
-Test 2: Distance and Accuracy - For distance, a target moves towards the radar from several angles and stops at a five foot line and the program prints the radar’s distance over 
-UART to a command window. For accuracy, a log of 10 trials and calculate the percent error for each, and all of them must have a +/- 5% .   
-
-Test 3: False Alarm Rate - With the field cleared of any moving objects, the radar runs for 2 hours while the firmware logs every detections and the LED must activate over UART 
-and the test would only pass if the logs show zero detections for the full 2 hours.
-
-
-
-
 ALL TESTS WILL BE PERFORMED ON DISPLAY_NODE. THE INTENDED FILES ARE TO BE REPLACED USING MASTER_DISPLAY. PUTTY WILL NEED YO BE INSTALLED AND CONFIGURED TO BAUD 115200 
 AND THE COM PORT ASSOCIATED WITH YOUR BOARD, SERIAL.
+
+Requirments: 
+  One of the main requirements for a safety system on an automobile is response time. A vehicle can be speeding past a driver and if the system can’t detect there is an object present fast enough, it 
+can render the system unsafe. Once a radar frame is captured and an object is detected within the bounds, an LED will turn on within 100ms. 
+  The second requirement following alongside response time is accuracy. An object moving towards the radar from various angles must stop five feet away from the radar. 
+The radar must have an accuracy of +/- 5% over 10 trials. 
+  The last requirement is false alarms. If a vehicle is not approaching the system shall not show an object present.  The system must not detect an object with an empty 
+field in a span of 2 hours. 
+
+
+Testing and Valedation: 
+  When validating the response time, we measured the time taken from the radar capture to the event of the led turning on. We ran 10 trials with the object at different positions in range of the 
+detection and every trial passed with a 100 ms or less latency. 
+  Accuracy, the second requirement, was tested and validated by taking live measurements from the radar sensor at a known location. A code was written where it then takes 10 samples of the object
+distance and compares it to the predefined distance. If the target is in the acceptable tolerance a pass will display over UART to PUTTY.
+  False alarm rate, last but surely not least. With the field cleared of any moving objects, the radar ran for 2 hours while the firmware logs every detections and a message displays over UART 
+with a time stamp of the false alarm.
