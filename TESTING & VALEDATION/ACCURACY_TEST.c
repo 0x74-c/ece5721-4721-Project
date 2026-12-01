@@ -139,6 +139,10 @@ int main(void)
 								RANGE_COUNTL = 0;
 						}				
 					}
+
+					else{
+						UARTprintf("POSITION NOT IN RANGE \n");
+					}
 					
 					if (LASTDISTL == 0) {                     // FIRST READING SINCE TARGET APPEARED
 						LASTDISTL = DISTL;
@@ -268,4 +272,5 @@ int main(void)
 				}
 		}
 }
+
 
